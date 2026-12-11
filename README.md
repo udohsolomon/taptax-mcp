@@ -1,5 +1,3 @@
-![TapTax](assets/logo.svg)
-
 # TapTax MCP server
 
 TapTax is Making Tax Digital (MTD) software for UK sole traders and landlords.
