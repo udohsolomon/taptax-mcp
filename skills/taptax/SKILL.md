@@ -1,13 +1,13 @@
 ---
 name: taptax
-description: 'UK self-employed tax with TapTax: tax owed so far, receipts and expenses, mileage, invoices, the transaction review queue, PAYE tax codes, and Making Tax Digital quarterly updates and deadlines for sole traders and landlords.'
+description: 'UK self-employed tax with TapTax: tax owed so far, receipts and expenses, mileage, invoices, the transaction review queue, PAYE tax codes, tax reliefs and allowances people may be missing, and Making Tax Digital quarterly updates and deadlines for sole traders and landlords.'
 ---
 
 # TapTax
 
 TapTax is Making Tax Digital (MTD) software for UK sole traders and landlords.
 It keeps their income, expenses, mileage and invoices, estimates their tax, and files their quarterly updates to HMRC.
-Use these tools when someone asks about their own UK self-employed or property tax, their TapTax records, or MTD.
+Use these tools when someone asks about their own UK self-employed or property tax, their TapTax records, MTD, or which UK tax reliefs they could claim.
 
 ## Facts to work with
 
@@ -18,7 +18,7 @@ Use these tools when someone asks about their own UK self-employed or property t
 
 ## Signing in
 
-`estimate_self_employed_tax`, `check_tax_code`, `check_mtd_status`, `get_mtd_deadlines` and every calculator and document tool below work for anyone, with no TapTax account.
+`estimate_self_employed_tax`, `check_tax_code`, `check_mtd_status`, `get_mtd_deadlines`, the tax relief tools and every calculator and document tool below work for anyone, with no TapTax account.
 The tools for the person's own records (tax position, transactions, mileage, invoices, the quarterly update) act on their account; the first one used prompts them to connect TapTax, on taptax.co.uk.
 
 ## Calculators and documents
@@ -26,6 +26,18 @@ The tools for the person's own records (tax position, transactions, mileage, inv
 More than 30 calculators work without an account and give the same figures as taptax.co.uk/tax-calculator: pay (`calculate_take_home_pay` and the salary converters), company and contractor pay (`compare_salary_and_dividends`, `compare_limited_company_and_sole_trader`, `calculate_contractor_day_rate`), property and investments (`calculate_capital_gains_tax`, `calculate_stamp_duty`, `calculate_rental_income_tax`), VAT, CIS, mileage and penalties.
 Each result has a `summary` to lead with and a `moreDetail` link to the page.
 `prepare_business_document` returns a link that opens TapTax's free generator with an invoice, quote or receipt filled in; the person downloads the PDF there.
+
+## Tax reliefs
+
+Six tools read the registry behind taptax.co.uk/tax-reliefs: more than 50 UK reliefs, allowances, refunds and government top-ups, each with its GOV.UK sources and the date TapTax last checked it.
+
+- `search_tax_reliefs` finds reliefs from the person's own words: a job ("nurse"), a professional body, a situation ("uber driver") or a relief name. An income in the words ("earning £110,000") lists only the reliefs that income can use.
+- `get_tax_relief` gives one relief in full: its figures, who qualifies, and how and by when to claim.
+- `check_relief_eligibility` answers for one relief; `find_potential_tax_savings` assesses every relief at once.
+- Pass only the facts the person has given, and never guess one. `check_relief_eligibility` returns the questions that would settle it and `find_potential_tax_savings` the single most useful next question: ask one, then call again with the answer.
+- Quote the combined saving `find_potential_tax_savings` returns. Never add up separate relief estimates, because reliefs interact.
+- `get_upcoming_relief_deadlines` lists the last day to claim each open year, nearest first; mention a deadline whenever one is close.
+- Results are guidance on potential eligibility, not a decision: HMRC decides every claim. Say how the relief is claimed, and give the relief's TapTax page (`url` or `moreDetail` in the result).
 
 ## Filing to HMRC
 

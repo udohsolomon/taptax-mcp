@@ -9,11 +9,12 @@ The server itself is hosted by TapTax; there is nothing to install or run.
 - **Server URL:** `https://api.taptax.co.uk/mcp` (Streamable HTTP)
 - **Claude connector:** [TapTax in the Claude directory](https://claude.ai/directory/taptax)
 - **Registry name:** `uk.co.taptax/taptax` on the [Official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=uk.co.taptax/taptax)
-- **Auth:** none for the 37 public tools; OAuth 2.1 (PKCE, client ID metadata documents or dynamic client registration) for the 12 tools that act on your own TapTax account (11 the assistant can call, plus the Send button on the invoice card)
+- **Auth:** none for the 43 public tools; OAuth 2.1 (PKCE, client ID metadata documents or dynamic client registration) for the 12 tools that act on your own TapTax account (11 the assistant can call, plus the Send button on the invoice card)
 - **Docs:** [taptax.co.uk/integrations/claude](https://taptax.co.uk/integrations/claude) and [taptax.co.uk/integrations/chatgpt](https://taptax.co.uk/integrations/chatgpt)
 
 Ask in plain English: how much tax you owe so far this year, which transactions still need reviewing, log this receipt, invoice a client, or get your quarterly update ready.
-The 37 public tools work with no account: the tax estimate, PAYE tax code checker, MTD eligibility and deadlines, and every calculator at [taptax.co.uk/tax-calculator](https://taptax.co.uk/tax-calculator).
+The 43 public tools work with no account: the tax estimate, PAYE tax code checker, MTD eligibility and deadlines, every calculator at [taptax.co.uk/tax-calculator](https://taptax.co.uk/tax-calculator), and the tax relief finder behind [taptax.co.uk/tax-reliefs](https://taptax.co.uk/tax-reliefs).
+The relief finder searches more than 50 UK reliefs, allowances, refunds and government top-ups, checks which are likely for you and lists the claim deadlines still open; its answers are guidance on potential eligibility, and HMRC decides every claim.
 
 ## Connect
 
@@ -103,6 +104,12 @@ The account tools answer an unauthenticated call with HTTP 401 and a `WWW-Authen
 | `calculate_rental_income_tax`             | Calculate tax on rental income                   |
 | `calculate_savings_interest_tax`          | Calculate tax on savings interest                |
 | `calculate_stamp_duty`                    | Calculate Stamp Duty                             |
+| `search_tax_reliefs`                      | Search UK tax reliefs                            |
+| `get_tax_relief`                          | Get one UK tax relief                            |
+| `list_tax_relief_categories`              | List tax relief categories                       |
+| `check_relief_eligibility`                | Check eligibility for one tax relief             |
+| `find_potential_tax_savings`              | Find potential UK tax savings                    |
+| `get_upcoming_relief_deadlines`           | Upcoming tax relief deadlines                    |
 | `prepare_business_document`               | Prepare an invoice, quote or receipt to download |
 | `generate_invoice_numbers`                | Generate invoice numbers                         |
 
