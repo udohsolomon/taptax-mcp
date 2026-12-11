@@ -146,8 +146,8 @@ Estimates are not tax advice.
 
 The Claude Code plugin has two parts, and no code runs on your machine:
 
-- **A skill** (`skills/taptax/SKILL.md`): plain-text guidance that tells the assistant how to use the TapTax tools well.
-- **A remote MCP server reference** (`.mcp.json`): the HTTPS address of the TapTax server.
+- **A skill** (`plugins/taptax/skills/taptax/SKILL.md`): plain-text guidance that tells the assistant how to use the TapTax tools well.
+- **A remote MCP server reference** (`plugins/taptax/.mcp.json`): the HTTPS address of the TapTax server.
 
 It has no hooks, commands, agents, scripts or local servers, and it installs no packages.
 
@@ -159,14 +159,14 @@ TapTax handles this data under its [privacy policy](https://taptax.co.uk/privacy
 
 ## What is in this repository
 
-| Path                     | Purpose                                      |
-| ------------------------ | -------------------------------------------- |
-| `server.json`            | The Official MCP Registry entry              |
-| `.claude-plugin/`        | Claude Code plugin manifest and marketplace  |
-| `.cursor-plugin/`        | Cursor plugin manifest and marketplace       |
-| `.mcp.json`, `mcp.json`  | The remote server for Claude Code and Cursor |
-| `skills/taptax/SKILL.md` | Guidance the assistant loads with the plugin |
-| `glama.json`             | Glama ownership claim                        |
+| Path                              | Purpose                                                         |
+| --------------------------------- | --------------------------------------------------------------- |
+| `server.json`                     | The Official MCP Registry entry                                 |
+| `plugins/taptax/`                 | The Claude Code plugin: manifest, icon, remote server and skill |
+| `.claude-plugin/marketplace.json` | Claude Code marketplace pointing at `plugins/taptax`            |
+| `.cursor-plugin/`, `mcp.json`     | Cursor plugin manifest, marketplace and remote server           |
+| `skills/taptax/SKILL.md`          | Guidance the assistant loads with the Cursor plugin             |
+| `glama.json`                      | Glama ownership claim                                           |
 
 ## Support and privacy
 
